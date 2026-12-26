@@ -1,46 +1,25 @@
 class Solution {
     public String getHint(String secret, String guess) {
-        int a = 0, b = 0;
-        int len = secret.length();
+        int bulls = 0;
+        int cows = 0;
 
-        Map<Integer, Character> mp1 = new HashMap<>();
-        Map<Integer, Character> mp2 = new HashMap<>();
+        int [] s = new int[10];
+        int [] g = new int[10];
 
-        boolean[] vis1 = new boolean[len];
-        boolean[] vis2 = new boolean[len];
-
-        for (int i = 0; i < len; i++) {
-            mp1.put(i, secret.charAt(i));
-            mp2.put(i, guess.charAt(i));
-        }
-
-        // Find Bulls
-        for (int i = 0; i < len; i++) {
-            if (mp1.get(i).equals(mp2.get(i))) {
-                a++;
-                vis1[i] = true;
-                vis2[i] = true;
+        for(int i = 0; i < secret.length(); i++){
+            if(secret.charAt(i) == guess.charAt(i)){
+                bulls++;
+            }
+            else{
+                s[secret.charAt(i) - '0'] ++;
+                g[guess.charAt(i) - '0'] ++; 
             }
         }
 
-        // Find Cows
-        for (int i = 0; i < len; i++) {
-
-            if (vis2[i]) continue;
-
-            for (int j = 0; j < len; j++) {
-
-                if (!vis1[j] && i != j &&
-                    mp2.get(i).equals(mp1.get(j))) {
-
-                    b++;
-                    vis1[j] = true;
-                    vis2[i] = true;
-                    break;
-                }
-            }
+        for(int i = 0; i < 10; i++){
+            cows += Math.min(s[i], g[i]);
         }
 
-        return a + "A" + b + "B";
+        return bulls + "A" + cows + "B";
     }
 }
